@@ -1,0 +1,44 @@
+{
+  "name": "chat-state-dynamodb-cdk",
+  "version": "0.1.0",
+  "description": "CDK construct for the Chat SDK DynamoDB state table",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "aws-cdk-lib": "^2.248.0",
+    "constructs": "^10.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "aws-cdk-lib": "^2.248.0",
+    "constructs": "^10.4.2",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "keywords": [
+    "aws",
+    "cdk",
+    "chat",
+    "dynamodb"
+  ],
+  "license": "MIT"
+}

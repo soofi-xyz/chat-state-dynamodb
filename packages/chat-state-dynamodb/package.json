@@ -1,0 +1,46 @@
+{
+  "name": "chat-state-dynamodb",
+  "version": "0.1.0",
+  "description": "DynamoDB state adapter for Chat SDK",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "clean": "rm -rf dist",
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1025.0",
+    "@aws-sdk/lib-dynamodb": "^3.1025.0",
+    "@aws-sdk/types": "^3.936.0"
+  },
+  "peerDependencies": {
+    "chat": "^4.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.6.0",
+    "chat": "4.24.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "keywords": [
+    "chat",
+    "dynamodb",
+    "state"
+  ],
+  "license": "MIT"
+}
