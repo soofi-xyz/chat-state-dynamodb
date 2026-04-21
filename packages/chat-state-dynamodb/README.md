@@ -1,11 +1,11 @@
-# chat-state-dynamodb
+# @soofi-xyz/chat-state-dynamodb
 
 DynamoDB-backed state adapter for the Chat SDK.
 
 ## Installation
 
 ```bash
-pnpm add chat-state-dynamodb chat @aws-sdk/credential-providers
+pnpm add @soofi-xyz/chat-state-dynamodb chat @aws-sdk/credential-providers
 ```
 
 ## Usage
@@ -13,7 +13,7 @@ pnpm add chat-state-dynamodb chat @aws-sdk/credential-providers
 ```ts
 import { fromNodeProviderChain } from "@aws-sdk/credential-providers";
 import { Chat } from "chat";
-import { createDynamoDbState } from "chat-state-dynamodb";
+import { createDynamoDbState } from "@soofi-xyz/chat-state-dynamodb";
 
 const state = createDynamoDbState({
   tableName: "chat-state",

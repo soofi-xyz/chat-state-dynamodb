@@ -3,16 +3,29 @@
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.30.3",
+  "description": "DynamoDB-backed state adapter and CDK construct for the Chat SDK.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soofi-xyz/chat-state-dynamodb"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "turbo build",
     "check": "biome check .",
     "clean": "turbo clean && rm -rf node_modules",
     "fix": "biome check --write .",
     "test": "turbo test",
-    "typecheck": "turbo typecheck"
+    "typecheck": "turbo typecheck",
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "pnpm -r --filter \"./packages/*\" run build && changeset publish"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.4",
+    "@changesets/cli": "^2.27.11",
     "@vitest/coverage-v8": "^4.0.18",
     "turbo": "^2.8.12",
     "typescript": "^5.9.3",

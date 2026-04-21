@@ -4,8 +4,8 @@ Standalone TypeScript monorepo for a DynamoDB-backed [Chat SDK](https://github.c
 
 ## Packages
 
-- `chat-state-dynamodb`: DynamoDB implementation of the Chat SDK `StateAdapter` interface.
-- `chat-state-dynamodb-cdk`: CDK construct that provisions the recommended single-table schema.
+- `@soofi-xyz/chat-state-dynamodb`: DynamoDB implementation of the Chat SDK `StateAdapter` interface.
+- `@soofi-xyz/chat-state-dynamodb-cdk`: CDK construct that provisions the recommended single-table schema.
 
 ## Development
 

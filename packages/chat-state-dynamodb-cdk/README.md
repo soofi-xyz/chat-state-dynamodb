@@ -1,18 +1,18 @@
-# chat-state-dynamodb-cdk
+# @soofi-xyz/chat-state-dynamodb-cdk
 
-AWS CDK construct for the DynamoDB table used by `chat-state-dynamodb`.
+AWS CDK construct for the DynamoDB table used by `@soofi-xyz/chat-state-dynamodb`.
 
 ## Installation
 
 ```bash
-pnpm add chat-state-dynamodb-cdk aws-cdk-lib constructs
+pnpm add @soofi-xyz/chat-state-dynamodb-cdk aws-cdk-lib constructs
 ```
 
 ## Usage
 
 ```ts
 import { App, Stack } from "aws-cdk-lib";
-import { ChatStateDynamoDbTable } from "chat-state-dynamodb-cdk";
+import { ChatStateDynamoDbTable } from "@soofi-xyz/chat-state-dynamodb-cdk";
 
 const app = new App();
 const stack = new Stack(app, "ChatStateStack");

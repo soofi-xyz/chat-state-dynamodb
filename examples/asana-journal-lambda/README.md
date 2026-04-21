@@ -2,8 +2,8 @@
 
 End-to-end reference app that pairs:
 
-- [`chat-state-dynamodb`](../../packages/chat-state-dynamodb) — DynamoDB-backed Chat SDK `StateAdapter` implementation.
-- [`chat-state-dynamodb-cdk`](../../packages/chat-state-dynamodb-cdk) — CDK construct that provisions the recommended single-table schema.
+- [`@soofi-xyz/chat-state-dynamodb`](../../packages/chat-state-dynamodb) — DynamoDB-backed Chat SDK `StateAdapter` implementation.
+- [`@soofi-xyz/chat-state-dynamodb-cdk`](../../packages/chat-state-dynamodb-cdk) — CDK construct that provisions the recommended single-table schema.
 - [`@soofi-xyz/chat-adapter-asana`](https://www.npmjs.com/package/@soofi-xyz/chat-adapter-asana) — Asana chat adapter.
 - [`@soofi-xyz/chat-adapter-asana-cdk`](https://www.npmjs.com/package/@soofi-xyz/chat-adapter-asana-cdk) — Asana webhook CDK construct.
 

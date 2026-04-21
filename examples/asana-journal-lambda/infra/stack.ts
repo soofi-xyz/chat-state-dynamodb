@@ -14,7 +14,7 @@ import {
 } from "aws-cdk-lib/aws-lambda";
 import { RetentionDays } from "aws-cdk-lib/aws-logs";
 import { AsanaChatWebhook } from "@soofi-xyz/chat-adapter-asana-cdk";
-import { ChatStateDynamoDbTable } from "chat-state-dynamodb-cdk";
+import { ChatStateDynamoDbTable } from "@soofi-xyz/chat-state-dynamodb-cdk";
 import type { Construct } from "constructs";
 
 export interface AsanaJournalLambdaStackProps extends StackProps {
@@ -26,7 +26,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * Example stack that pairs:
- *   • chat-state-dynamodb-cdk (DynamoDB table for Chat SDK state)
+ *   • @soofi-xyz/chat-state-dynamodb-cdk (DynamoDB table for Chat SDK state)
  *   • @soofi-xyz/chat-adapter-asana-cdk (Asana webhook + API Gateway wiring)
  * to run a Lambda-hosted bot whose state (subscriptions + per-thread message
  * journal list) persists across Lambda cold starts in DynamoDB.

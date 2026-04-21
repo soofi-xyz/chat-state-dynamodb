@@ -1,5 +1,5 @@
 {
-  "name": "chat-state-dynamodb-cdk",
+  "name": "@soofi-xyz/chat-state-dynamodb-cdk",
   "version": "0.1.0",
   "description": "CDK construct for the Chat SDK DynamoDB state table",
   "type": "module",
@@ -13,7 +13,9 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsup",
@@ -40,5 +42,16 @@
     "chat",
     "dynamodb"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soofi-xyz/chat-state-dynamodb",
+    "directory": "packages/chat-state-dynamodb-cdk"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }

@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+jobs:
+  release:
+    name: Release via changesets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm -r --filter "./packages/*" run build
+
+      - name: Test packages
+        run: pnpm -r --filter "./packages/*" run test
+
+      - name: Create Release Pull Request or Publish
+        id: changesets
+        uses: changesets/action@v1
+        with:
+          publish: pnpm release
+          commit: "chore(release): version packages"
+          title: "chore(release): version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"
+
+      - name: Verify published packages install from npm
+        if: steps.changesets.outputs.published == 'true'
+        env:
+          PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.publishedPackages }}
+        run: |
+          set -euo pipefail
+
+          WORKDIR="$(mktemp -d)"
+          cd "$WORKDIR"
+          npm init -y > /dev/null
+
+          install_retry() {
+            local tries=0
+            until npm install --no-save --registry=https://registry.npmjs.org "$@"; do
+              tries=$((tries + 1))
+              if [ "$tries" -ge 6 ]; then
+                echo "Failed to install after $tries attempts" >&2
+                return 1
+              fi
+              echo "Install failed (registry propagation?); retrying in 10s (attempt $tries/6)..."
+              sleep 10
+            done
+          }
+
+          while read -r pkg; do
+            NAME="$(echo "$pkg" | jq -r '.name')"
+            VERSION="$(echo "$pkg" | jq -r '.version')"
+            echo "::group::Smoke test $NAME@$VERSION"
+            install_retry "${NAME}@${VERSION}"
+            node -e "
+              import('${NAME}').then(() => console.log('OK: ${NAME}')).catch(err => { console.error(err); process.exit(1); });
+            "
+            echo "::endgroup::"
+          done < <(echo "$PUBLISHED_PACKAGES" | jq -c '.[]')

@@ -17,7 +17,7 @@ import {
   createAsanaAdapter,
   SecretsManagerWebhookSecretStore,
 } from "@soofi-xyz/chat-adapter-asana";
-import { createDynamoDbState } from "chat-state-dynamodb";
+import { createDynamoDbState } from "@soofi-xyz/chat-state-dynamodb";
 import { fromNodeProviderChain } from "@aws-sdk/credential-providers";
 
 // Chat SDK holds the per-thread lock for the entire duration of the user
