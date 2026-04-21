@@ -271,8 +271,10 @@ function evaluateCondition(
           (values?.[":now"] as number)
       );
     case "token = :token":
+    case "#token = :token":
       return existing?.token === values?.[":token"];
     case "token = :token AND expiresAtMs > :now":
+    case "#token = :token AND expiresAtMs > :now":
       return (
         existing?.token === values?.[":token"] &&
         typeof existing.expiresAtMs === "number" &&

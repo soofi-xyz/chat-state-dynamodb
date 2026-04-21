@@ -1,4 +1,38 @@
+# Dependencies
 node_modules/
-packages/*/dist/
-packages/*/coverage/
-packages/*/.turbo/
+
+# Build output (tsup, tsc)
+dist/
+*.tgz
+
+# Test & coverage artifacts
+coverage/
+*.lcov
+
+# Tooling caches
+.turbo/
+.cache/
+
+# CDK synth output
+cdk.out/
+cdk.context.json
+
+# Environment files (secrets — see README for required vars)
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

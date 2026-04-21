@@ -263,7 +263,10 @@ export class DynamoDbStateAdapter implements StateAdapter {
     try {
       await this.documentClient.send(
         new DeleteCommand({
-          ConditionExpression: "token = :token",
+          ConditionExpression: "#token = :token",
+          ExpressionAttributeNames: {
+            "#token": "token",
+          },
           ExpressionAttributeValues: {
             ":token": lock.token,
           },
@@ -287,7 +290,10 @@ export class DynamoDbStateAdapter implements StateAdapter {
     try {
       await this.documentClient.send(
         new PutCommand({
-          ConditionExpression: "token = :token AND expiresAtMs > :now",
+          ConditionExpression: "#token = :token AND expiresAtMs > :now",
+          ExpressionAttributeNames: {
+            "#token": "token",
+          },
           ExpressionAttributeValues: {
             ":now": now,
             ":token": lock.token,
